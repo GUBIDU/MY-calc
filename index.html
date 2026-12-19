@@ -399,7 +399,7 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
               <span class="pct-wrap"><input type="number" id="bossCritResist" class="yellow" value="40" step="0.01" min="0"><span class="pct-suffix">%</span></span>
             </div>
             <div class="form-row">
-              <label>前后方增幅面板数值</label>
+              <label>前/后方增幅面板数值</label>
               <span class="pct-wrap"><input type="number" id="panelAmp" class="yellow" value="30" step="0.01" min="0"><span class="pct-suffix">%</span></span>
             </div>
             <div class="form-row">
@@ -608,9 +608,12 @@ function switchTab(name) {
             amp: { passive: null, actives: [] }
         },
         '杀星': {
-            crit: { passive: { name:'冲击击中', base:0, perLevel:0.3, defaultLevel:25 }, actives: [] },
+            crit: { passive: { name:'冲击击中', base:0, perLevel:0.3, defaultLevel:25 }, actives: [
+                { type:'buff', name:'杀意', buff:6, cover:50 }
+            ]},
             amp: { passive: { name:'背后强击', base:2.5, perLevel:0.5, defaultLevel:30 }, actives: [
-                { type:'multi', name:'神速契约', mult:1.5, cover:65 }
+                { type:'multi', name:'神速契约', mult:1.5, cover:40 },
+                { type:'buff', name:'回避姿态增益', buff:10, cover:10 }
             ]}
         },
         '弓星': {
@@ -627,11 +630,14 @@ function switchTab(name) {
         '守护星': {
             crit: { passive: { name:'冲击击中', base:0, perLevel:0.3, defaultLevel:25 }, actives: [] },
             amp: { passive: { name:'激昂', base:0, perLevel:0.3, defaultLevel:30 }, actives: [
-                { type:'multi', name:'高洁甲胄', mult:1.5, cover:100 }
+                { type:'multi', name:'高洁甲胄', mult:1.5, cover:100 },
+                { type:'buff', name:'审判权能', buff:10, cover:80 }
             ]}
         },
         '护法星': {
-            crit: { passive: { name:'冲击击中', base:0, perLevel:0.3, defaultLevel:25 }, actives: [] },
+            crit: { passive: { name:'冲击击中', base:0, perLevel:0.3, defaultLevel:25 }, actives: [
+                { type:'buff', name:'暴风咒语', buff:5, cover:50 }
+            ]},
             amp: { passive: null, actives: [] }
         },
         '拳星': {
@@ -640,15 +646,17 @@ function switchTab(name) {
                 { type:'buff', name:'暴走', buff:5, cover:100 }
             ]},
             amp: { passive: { name:'威势', base:2.5, perLevel:0.5, defaultLevel:30 }, actives: [
-                { type:'multi', name:'分身', mult:1.5, cover:50 }
+                { type:'multi', name:'分身', mult:1.5, cover:50 },
+                { type:'buff', name:'爆裂拳', buff:10, cover:70 }
             ]}
         },
         '剑星': {
             crit: { passive: { name:'冲击击中', base:0, perLevel:0.3, defaultLevel:25 }, actives: [
-                { type:'buff', name:'突击姿态', buff:5, cover:100 }
+                { type:'buff', name:'突击姿态', buff:5, cover:80 },
+                { type:'buff', name:'狂奔', buff:6, cover:70 }
             ]},
             amp: { passive: { name:'老练反击', base:0, perLevel:0.4, defaultLevel:30 }, actives: [
-                { type:'multi', name:'波动甲胄', mult:1.5, cover:90 }
+                { type:'multi', name:'波动甲胄', mult:1.5, cover:80 }
             ]}
         }
     };
@@ -757,7 +765,11 @@ function switchTab(name) {
         }
         if (c.amp.actives.length) {
             c.amp.actives.forEach((a, i) => {
-                ampHtml += '<div><span class="skill-name">主动：' + a.name + '</span>（提升被动效果至 ' + a.mult + ' 倍）、覆盖率 <input type="number" class="cover-input" id="ampActiveCover_' + i + '" value="' + a.cover + '" min="0" max="100" step="0.1">% <span class="note" style="flex-basis:auto;margin-left:4px;">默认值为职业常规覆盖率</span></div>';
+                if (a.type === 'multi') {
+                    ampHtml += '<div><span class="skill-name">主动：' + a.name + '</span>（提升被动效果至 ' + a.mult + ' 倍）、覆盖率 <input type="number" class="cover-input" id="ampActiveCover_' + i + '" value="' + a.cover + '" min="0" max="100" step="0.1">% <span class="note" style="flex-basis:auto;margin-left:4px;">默认值为职业常规覆盖率</span></div>';
+                } else {
+                    ampHtml += '<div><span class="skill-name">主动：' + a.name + '</span>（增加前/后方增幅 ' + a.buff + '%）、覆盖率 <input type="number" class="cover-input" id="ampActiveCover_' + i + '" value="' + a.cover + '" min="0" max="100" step="0.1">% <span class="note" style="flex-basis:auto;margin-left:4px;">默认值为职业常规覆盖率</span></div>';
+                }
             });
         } else {
             ampHtml += '<div class="empty">无主动技能</div>';
@@ -827,7 +839,18 @@ function switchTab(name) {
             ampPassiveSum = c.amp.passive.base + c.amp.passive.perLevel * ampLevel;
             c.amp.actives.forEach((a, i) => {
                 const cover = getCoverValue('ampActiveCover_' + i);
-                ampActiveSum += ampPassiveSum * (a.mult - 1) * cover / 100;
+                if (a.type === 'multi') {
+                    ampActiveSum += ampPassiveSum * (a.mult - 1) * cover / 100;
+                } else {
+                    ampActiveSum += a.buff * cover / 100;
+                }
+            });
+        } else {
+            c.amp.actives.forEach((a, i) => {
+                if (a.type === 'buff') {
+                    const cover = getCoverValue('ampActiveCover_' + i);
+                    ampActiveSum += a.buff * cover / 100;
+                }
             });
         }
         const baseAmp = panelAmp - bossAmpResist - petAmp + ampActiveSum;
