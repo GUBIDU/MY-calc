@@ -60,6 +60,16 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
 #panel-aion .benefit-table .benefit-val { color: #7dff7d; font-weight: bold; text-align: right; }
 #panel-aion .benefit-table .inc-val { color: #ffd700; text-align: right; }
 #panel-aion .warning-box { margin-top: 16px; padding: 12px; background: #2a1a0a; border: 1px solid #5a3a0a; border-radius: 8px; font-size: 12px; color: #d0a040; line-height: 1.6; }
+#panel-aion .preset-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; background: #0f1a2e; border: 1px solid #2a3a5e; border-radius: 8px; transition: background 0.2s; }
+#panel-aion .preset-item:hover { background: #1a2a4a; }
+#panel-aion .preset-info { flex: 1; min-width: 0; }
+#panel-aion .preset-name { color: #ffd700; font-size: 14px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#panel-aion .preset-time { color: #707090; font-size: 11px; margin-top: 2px; }
+#panel-aion .btn-load { padding: 5px 14px; background: #1a2a1a; border: 1px solid #4a7a4a; border-radius: 5px; color: #7dff7d; font-size: 12px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+#panel-aion .btn-load:hover { background: #2a3a2a; }
+#panel-aion .btn-delete { padding: 5px 14px; background: #2a1a1a; border: 1px solid #5a2a2a; border-radius: 5px; color: #ff6b6b; font-size: 12px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+#panel-aion .btn-delete:hover { background: #3a2a2a; }
+#panel-aion .preset-empty { color: #707090; font-size: 13px; padding: 10px; }
 
 /* ===== 强击&前后方增幅宠物盘词条选择 样式 ===== */
 #panel-qiangji .container { max-width: 1200px; margin: 0 auto; }
@@ -148,6 +158,8 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
     <span>🎮 抖音/B站 搜索同名获取更多游戏攻略</span>
     <span>|</span>
     <span>📱 微信：bulanger66</span>
+    <span>|</span>
+    <span>特别鸣谢群友百里神明提供思路</span>
   </div>
 
   <div class="tab-bar">
@@ -182,7 +194,7 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
         <div class="form-row">
           <label>穿装备攻击力增加%</label>
           <span class="pct-wrap"><input type="number" id="f14" class="yellow" value="95" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
-          <span class="note">威力，破坏，装备突破，装备词条，守护力</span>
+          <span class="note">威力，破坏，装备突破，装备词条，守护力（需自行相加）</span>
         </div>
         <div class="form-row">
           <label>装备全脱面板攻击力</label>
@@ -192,12 +204,12 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
         <div class="form-row">
           <label>装备全脱攻击力增加%</label>
           <span class="pct-wrap"><input type="number" id="f16" class="yellow" value="25.1" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
-          <span class="note">威力，破坏，守护力</span>
+          <span class="note">威力，破坏，守护力（需自行相加）</span>
         </div>
         <div class="form-row">
           <label>最大攻击力</label>
           <input type="number" id="f17" class="yellow" value="20" step="1" oninput="calcAll()">
-          <span class="note">宠物盘，守护力</span>
+          <span class="note">宠物盘，守护力，翅膀等（需自行相加）</span>
         </div>
 
         <h3>计算结果</h3>
@@ -225,27 +237,40 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
           <span class="note">PVE伤害/伤害/首领伤害/种族伤害增幅（按5%）相加填入，队友buff和boss耐性视作相互抵消方便计算</span>
         </div>
         <div class="form-row">
+          <label>前后方伤害增幅</label>
+          <span class="pct-wrap"><input type="number" id="l13a" class="yellow" value="0" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
+          <span class="note">正面和背面均生效，与前方/后方伤害增幅加算</span>
+        </div>
+        <div class="form-row">
           <label>后方伤害增幅</label>
           <span class="pct-wrap"><input type="number" id="l13b" class="yellow" value="0" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
-          <span class="note">后方增幅考虑打背时间打折</span>
         </div>
         <div class="form-row">
           <label>打背率</label>
-          <span class="pct-wrap"><input type="number" id="l13d" class="yellow" value="100" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
+          <span class="pct-wrap"><input type="number" id="l13d" class="yellow" value="70" min="0" max="100" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
         </div>
         <div class="form-row">
           <label>前方伤害增幅</label>
           <span class="pct-wrap"><input type="number" id="l13c" class="yellow" value="0" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
-          <span class="note">前方增幅考虑打头时间打折</span>
         </div>
         <div class="form-row">
           <label>打头率</label>
-          <span class="pct-wrap"><input type="number" id="l13e" class="yellow" value="100" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
+          <span class="pct-wrap"><input type="number" id="l13e" class="yellow" value="15" min="0" max="100" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
+        </div>
+        <div class="form-row">
+          <label>侧面占比</label>
+          <span class="pct-wrap"><input type="text" id="l13f" class="result" value="15.0" readonly style="width:120px;padding:6px 10px;border:2px solid #4a7a4a;border-radius:6px;text-align:right;font-size:14px"><span class="pct-suffix" style="color:#7dff7d">%</span></span>
+          <span class="note" id="sideRateNote">自动计算：100% - 打背率 - 打头率（侧面不吃前/后/前后方增幅）</span>
         </div>
         <div class="form-row">
           <label>强击</label>
           <span class="pct-wrap"><input type="number" id="l14" class="yellow" value="45.8" step="0.1" oninput="calcAll()"><span class="pct-suffix">%</span></span>
-          <span class="note">计算中会扣除boss强击抵抗30%</span>
+          <span class="note">计算中会扣除下方Boss强击抵抗，并限制有效强击在0%~100%</span>
+        </div>
+        <div class="form-row">
+          <label>Boss强击抵抗</label>
+          <span class="pct-wrap"><input type="number" id="l14b" class="yellow" value="30" step="0.1" min="0" oninput="calcAll()"><span class="pct-suffix">%</span></span>
+          <span class="note">按目标Boss实际强击抵抗填写（常规30%，高难40%）</span>
         </div>
         <div class="form-row">
           <label>暴击伤害增幅</label>
@@ -292,62 +317,67 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
               <td class="benefit-val" id="m27">-</td>
             </tr>
             <tr>
-              <td>2. 后方伤害增幅</td>
+              <td>2. 前后方伤害增幅</td>
+              <td><span class="pct-wrap"><input type="number" id="l27b" class="yellow" value="0.3" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
+              <td class="benefit-val" id="m27b">-</td>
+            </tr>
+            <tr>
+              <td>3. 后方伤害增幅</td>
               <td><span class="pct-wrap"><input type="number" id="l28" class="yellow" value="0.3" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m28">-</td>
             </tr>
             <tr>
-              <td>3. 前方伤害增幅</td>
+              <td>4. 前方伤害增幅</td>
               <td><span class="pct-wrap"><input type="number" id="l29" class="yellow" value="0.3" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m29">-</td>
             </tr>
             <tr>
-              <td>4. 强击</td>
+              <td>5. 强击</td>
               <td><span class="pct-wrap"><input type="number" id="l30" class="yellow" value="0.3" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m30">-</td>
             </tr>
             <tr>
-              <td>5. 暴击伤害增幅</td>
+              <td>6. 暴击伤害增幅</td>
               <td><span class="pct-wrap"><input type="number" id="l33" class="yellow" value="5.5" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m33">-</td>
             </tr>
             <tr>
-              <td>6. 多段打击</td>
+              <td>7. 多段打击</td>
               <td><span class="pct-wrap"><input type="number" id="l37" class="yellow" value="8.2" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m37">-</td>
             </tr>
             <tr>
-              <td>7. 武器伤害增幅</td>
+              <td>8. 武器伤害增幅</td>
               <td><span class="pct-wrap"><input type="number" id="l40" class="yellow" value="1" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m40">-</td>
             </tr>
             <tr>
-              <td>8. 额外攻击力</td>
+              <td>9. 额外攻击力</td>
               <td><input type="number" id="l49" class="yellow" value="30" step="1" oninput="calcAll()" style="width:90px"></td>
               <td class="benefit-val" id="m49">-</td>
             </tr>
             <tr>
-              <td>9. 装备攻击力</td>
+              <td>10. 装备攻击力</td>
               <td><input type="number" id="l58" class="yellow" value="32" step="1" oninput="calcAll()" style="width:90px"></td>
               <td class="benefit-val" id="m58">-</td>
             </tr>
             <tr>
-              <td>10. PVE攻击力</td>
+              <td>11. PVE攻击力</td>
               <td><input type="number" id="l67" class="yellow" value="30" step="1" oninput="calcAll()" style="width:90px"></td>
               <td class="benefit-val" id="m67">-</td>
             </tr>
             <tr>
-              <td>11. 攻击力增加%</td>
+              <td>12. 攻击力增加%</td>
               <td><span class="pct-wrap"><input type="number" id="l77" class="yellow" value="1" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m77">-</td>
             </tr>
             <tr>
-              <td>12. 最大攻击力</td>
+              <td>13. 最大攻击力</td>
               <td><input type="number" id="l87" class="yellow" value="30" step="1" oninput="calcAll()" style="width:90px"></td>
               <td class="benefit-val" id="m87">-</td>
             </tr>
             <tr>
-              <td>13. 完美</td>
+              <td>14. 完美</td>
               <td><span class="pct-wrap"><input type="number" id="l96" class="yellow" value="7.5" step="0.1" oninput="calcAll()" style="width:80px"><span class="pct-suffix">%</span></span></td>
               <td class="benefit-val" id="m96">-</td>
             </tr>
@@ -356,7 +386,7 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
 
         <div class="warning-box">
           <strong>注意须知：</strong><br>
-          第5-13项算出来的收益提升%还不是最终伤害提升%，完整的伤害公式还需加入技能固定基础值，技能倍率，目标防御值和贯穿值等，但同目标下并不影响在抉择属性时的参考价值，并且以10层凯西的测试结果来看实战更接近理论值，每1%或每10点攻击力误差小于0.05%。完整公式查看文档《伤害计算完整公式推导文档V2.1》
+          第8-14项（武器伤害增幅至完美）算出来的收益提升%还不是最终伤害提升%，完整的伤害公式还需加入技能固定基础值，技能倍率，目标防御值和贯穿值等，但同目标下并不影响在抉择属性时的参考价值，并且以10层凯西的测试结果来看实战更接近理论值，每1%或每10点攻击力误差小于0.05%。完整公式查看文档《伤害计算完整公式推导文档V2.2》
         </div>
       </div>
     </div>
@@ -388,7 +418,7 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
           <!-- 基础属性 -->
           <div class="card">
             <h2>基础属性（按面板填写）</h2>
-            <p class="section-desc">面板数值已包含宠物盘与职业技能，下方自动扣除 boss 抗性/耐性与宠物盘，并叠加职业技能加持，得出综合概率/增幅。</p>
+            <p class="section-desc">宠物盘词条现已统一为“前后方伤害增幅”（正面与背面均生效，仅侧面不生效）。面板数值已包含宠物盘与职业被动，下方自动扣除 boss 抗性/耐性与宠物盘，并叠加职业主动技能加持。</p>
 
             <div class="form-row">
               <label>强击面板数值</label>
@@ -399,8 +429,19 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
               <span class="pct-wrap"><input type="number" id="bossCritResist" class="yellow" value="40" step="0.01" min="0"><span class="pct-suffix">%</span></span>
             </div>
             <div class="form-row">
-              <label>前/后方增幅面板数值</label>
-              <span class="pct-wrap"><input type="number" id="panelAmp" class="yellow" value="30" step="0.01" min="0"><span class="pct-suffix">%</span></span>
+              <label>前后方增幅面板数值</label>
+              <span class="pct-wrap"><input type="number" id="panelFBAmp" class="yellow" value="30" step="0.01" min="0"><span class="pct-suffix">%</span></span>
+              <span class="note">按面板填写，已包含当前宠物盘前后方增幅</span>
+            </div>
+            <div class="form-row">
+              <label>主方向增幅面板数值</label>
+              <span class="pct-wrap"><input type="number" id="panelAmp" class="yellow" value="10" step="0.01" min="0"><span class="pct-suffix">%</span></span>
+              <span class="note">填写与职业技能对应的单向增幅（如杀星填后方，守护/剑星填前方）</span>
+            </div>
+            <div class="form-row">
+              <label>副方向增幅面板数值</label>
+              <span class="pct-wrap"><input type="number" id="panelOffAmp" class="yellow" value="0" step="0.01" min="0"><span class="pct-suffix">%</span></span>
+              <span class="note">选填，另一面单向增幅（如打背职业同时有的前方增幅），不填留0即可</span>
             </div>
             <div class="form-row">
               <label>boss前后方耐性</label>
@@ -411,8 +452,9 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
               <span class="pct-wrap"><input type="number" id="petCrit" class="yellow" value="10" step="0.01" min="0"><span class="pct-suffix">%</span></span>
             </div>
             <div class="form-row">
-              <label>宠物盘前/后方增幅合计</label>
+              <label>宠物盘前后方增幅合计</label>
               <span class="pct-wrap"><input type="number" id="petAmp" class="yellow" value="10" step="0.01" min="0"><span class="pct-suffix">%</span></span>
+              <span class="note">当前宠物盘洗出的前后方增幅总和，计算时自动从前后方面板中扣除</span>
             </div>
             <div class="form-row">
               <label>强击相关被动技能等级</label>
@@ -428,13 +470,21 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
               <span class="note">包含治愈星大地祝福buff</span>
             </div>
 
-            <h2 style="margin-top:20px;">综合结果</h2>
+            <h2 style="margin-top:20px;">综合结果（不含宠物盘）</h2>
             <div class="composite-result">
               <span class="clabel">⚔️ 强击综合概率</span>
               <span class="cvalue" id="compositeCrit">--</span>
             </div>
             <div class="composite-result">
-              <span class="clabel">🛡️ 前/后方伤害综合增幅</span>
+              <span class="clabel">🛡️ 前后方基础增幅</span>
+              <span class="cvalue" id="compositeFBAmp">--</span>
+            </div>
+            <div class="composite-result">
+              <span class="clabel">🧭 主方向综合单向增幅</span>
+              <span class="cvalue" id="compositeMainAmp">--</span>
+            </div>
+            <div class="composite-result">
+              <span class="clabel">📊 方向综合期望增幅</span>
               <span class="cvalue" id="compositeAmp">--</span>
             </div>
           </div>
@@ -454,12 +504,24 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
             <p class="note" style="margin-top:6px;font-size:12px;color:#707090;" id="perPointDisplay">每次宠物选择：强击+2.4% | 前后方+3.0%</p>
 
             <div class="form-row" style="margin-top:16px;">
-              <label>打头/打背率</label>
-              <span class="pct-wrap"><input type="number" id="hitRate" value="100" min="0" max="100" step="0.1" class="yellow"><span class="pct-suffix">%</span></span>
-              <span class="note">近战职业推荐80-90%，远程职业推荐60-70%</span>
+              <label>主方向命中率（打头/打背）</label>
+              <span class="pct-wrap"><input type="number" id="hitRate" value="75" min="0" max="100" step="0.1" class="yellow"><span class="pct-suffix">%</span></span>
+              <span class="note">近战推荐70-85%，远程推荐55-70%</span>
             </div>
-            <input type="range" class="range-slider" id="hitRateRange" min="0" max="100" value="100" step="0.5">
+            <input type="range" class="range-slider" id="hitRateRange" min="0" max="100" value="75" step="0.5">
             <div class="range-labels"><span>0%</span><span>100%</span></div>
+
+            <div class="form-row" style="margin-top:16px;">
+              <label>副方向命中率（另一面）</label>
+              <span class="pct-wrap"><input type="number" id="offHitRate" value="10" min="0" max="100" step="0.1" class="yellow"><span class="pct-suffix">%</span></span>
+              <span class="note">Boss转头时打到另一面的占比（主+副不可超过100%，其余为侧面）</span>
+            </div>
+            <input type="range" class="range-slider" id="offHitRateRange" min="0" max="100" value="10" step="0.5">
+            <div class="range-labels"><span>0%</span><span>100%</span></div>
+
+            <div style="margin-top:10px;">
+              <span class="sum-indicator ok" id="dirCoverageIndicator" style="display:inline-block;">✅ 前后有效覆盖率：85.0% ｜ 侧面占比：15.0%</span>
+            </div>
 
             <div class="form-row" style="margin-top:16px;">
               <label>强击宠物选择次数</label>
@@ -474,13 +536,13 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
             <div class="range-labels"><span>0次</span><span>10次</span></div>
 
             <div class="form-row" style="margin-top:16px;">
-              <label>前/后方增幅宠物选择次数</label>
+              <label>前后方增幅宠物选择次数</label>
               <span class="step-btns">
                 <button onclick="adjustAmp(-1)">−</button>
                 <input type="number" id="ampPoints" value="5" min="0" max="10" step="1" class="center" style="width:60px">
                 <button onclick="adjustAmp(1)">+</button>
               </span>
-              <span class="note" id="ampPerPointHint">（每次 +3.0% 增幅）</span>
+              <span class="note" id="ampPerPointHint">（每次 +3.0% 前后方增幅）</span>
             </div>
             <input type="range" class="range-slider" id="ampRange" min="0" max="10" value="5" step="1">
             <div class="range-labels"><span>0次</span><span>10次</span></div>
@@ -500,15 +562,19 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
                 <span class="value purple" id="finalCrit">--</span>
               </div>
               <div class="result-row">
-                <span class="label">最终前/后方伤害增幅</span>
+                <span class="label">最终前后方伤害增幅</span>
                 <span class="value blue" id="finalAmp">--</span>
+              </div>
+              <div class="result-row">
+                <span class="label">主 / 副方向净增幅</span>
+                <span class="value blue" id="finalDirDetail" style="font-size:13px;">--</span>
               </div>
               <div class="result-row">
                 <span class="label">强击期望贡献</span>
                 <span class="value purple" id="critContribution">--</span>
               </div>
               <div class="result-row">
-                <span class="label">前/后方增幅期望贡献</span>
+                <span class="label">方向增幅期望贡献</span>
                 <span class="value blue" id="ampContribution">--</span>
               </div>
               <div class="result-row" style="background:#1a2a1a;">
@@ -547,7 +613,7 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
                   <th>强击选择</th>
                   <th>前后方选择</th>
                   <th>强击概率</th>
-                  <th>前后方增幅</th>
+                  <th>方向增幅</th>
                   <th>期望倍率</th>
                   <th>增伤%</th>
                 </tr>
@@ -556,9 +622,9 @@ h1 { text-align: center; color: #ffd700; margin-bottom: 16px; font-size: 24px; }
             </table>
 
             <div class="formula-note" id="formulaNote">
-              📐 期望倍率 = (1 + 强击概率) × (1 + 打头/背率 × 前后方增幅)<br>
-              强击概率 = 初始强击 + 宠物选择次数 × 2.4%<br>
-              前后方增幅 = 初始增幅 + 宠物选择次数 × 3.0%
+              📐 期望倍率 = (1 + 强击概率) × (1 + 方向增幅)<br>
+              强击概率 = 强击综合概率 + 宠物选择次数 × 2.4%（限制 0%~100%）<br>
+              方向增幅 = 主方向命中率 × (前后方+主方向+技能-耐性) + 副方向命中率 × (前后方+副方向-耐性)
             </div>
           </div>
         </div>
@@ -666,11 +732,15 @@ function switchTab(name) {
     const skillCritDisplay = document.getElementById('skillCritDisplay');
     const skillAmpDisplay = document.getElementById('skillAmpDisplay');
     const compositeCritEl = document.getElementById('compositeCrit');
+    const compositeFBAmpEl = document.getElementById('compositeFBAmp');
+    const compositeMainAmpEl = document.getElementById('compositeMainAmp');
     const compositeAmpEl = document.getElementById('compositeAmp');
 
     const panelCritInput = document.getElementById('panelCrit');
     const bossCritResistInput = document.getElementById('bossCritResist');
+    const panelFBAmpInput = document.getElementById('panelFBAmp');
     const panelAmpInput = document.getElementById('panelAmp');
+    const panelOffAmpInput = document.getElementById('panelOffAmp');
     const bossAmpResistInput = document.getElementById('bossAmpResist');
     const petCritInput = document.getElementById('petCrit');
     const petAmpInput = document.getElementById('petAmp');
@@ -682,6 +752,9 @@ function switchTab(name) {
     const petPursuitRange = document.getElementById('petPursuitRange');
     const hitRateInput = document.getElementById('hitRate');
     const hitRateRange = document.getElementById('hitRateRange');
+    const offHitRateInput = document.getElementById('offHitRate');
+    const offHitRateRange = document.getElementById('offHitRateRange');
+    const dirCoverageIndicator = document.getElementById('dirCoverageIndicator');
     const critPointsInput = document.getElementById('critPoints');
     const critRange = document.getElementById('critRange');
     const ampPointsInput = document.getElementById('ampPoints');
@@ -695,6 +768,7 @@ function switchTab(name) {
 
     const finalCritEl = document.getElementById('finalCrit');
     const finalAmpEl = document.getElementById('finalAmp');
+    const finalDirDetailEl = document.getElementById('finalDirDetail');
     const critContributionEl = document.getElementById('critContribution');
     const ampContributionEl = document.getElementById('ampContribution');
     const totalMultiplierEl = document.getElementById('totalMultiplier');
@@ -796,12 +870,14 @@ function switchTab(name) {
         supportCritBuffInput.value = (classSelect.value === '治愈星') ? 5 : 10;
     }
 
-    // 计算综合强击/前后方增幅
+    // 计算综合强击/前后方与单向增幅
     function computeComposite() {
         const c = CLASS_DATA[classSelect.value];
         const panelCrit = parseFloat(panelCritInput.value) || 0;
         const bossCritResist = parseFloat(bossCritResistInput.value) || 0;
+        const panelFBAmp = parseFloat(panelFBAmpInput.value) || 0;
         const panelAmp = parseFloat(panelAmpInput.value) || 0;
+        const panelOffAmp = parseFloat(panelOffAmpInput.value) || 0;
         const bossAmpResist = parseFloat(bossAmpResistInput.value) || 0;
         const petCrit = parseFloat(petCritInput.value) || 0;
         const petAmp = parseFloat(petAmpInput.value) || 0;
@@ -832,7 +908,7 @@ function switchTab(name) {
         }
         const baseCrit = panelCrit - bossCritResist - petCrit + critActiveSum + supportCritBuff;
 
-        // 前后方被动合计
+        // 主方向单向被动与主动技能合计
         let ampPassiveSum = 0;
         let ampActiveSum = 0;
         if (c.amp.passive) {
@@ -853,19 +929,36 @@ function switchTab(name) {
                 }
             });
         }
-        const baseAmp = panelAmp - bossAmpResist - petAmp + ampActiveSum;
 
-        return { baseCrit: baseCrit, baseAmp: baseAmp, critPassiveSum: critPassiveSum, critActiveSum: critActiveSum, ampPassiveSum: ampPassiveSum, ampActiveSum: ampActiveSum };
+        // 前后方基础增幅（扣除当前宠物盘前后方增幅）
+        const baseFBAmp = panelFBAmp - petAmp;
+        // 主方向综合单向增幅（面板单向增幅 + 职业主动技能期望）
+        const mainSingleAmp = panelAmp + ampActiveSum;
+        const offSingleAmp = panelOffAmp;
+
+        return {
+            baseCrit: baseCrit,
+            baseFBAmp: baseFBAmp,
+            mainSingleAmp: mainSingleAmp,
+            offSingleAmp: offSingleAmp,
+            bossAmpResist: bossAmpResist,
+            critPassiveSum: critPassiveSum,
+            critActiveSum: critActiveSum,
+            ampPassiveSum: ampPassiveSum,
+            ampActiveSum: ampActiveSum
+        };
     }
 
     function getValues() {
         const petPursuit = parseFloat(petPursuitInput.value) || 0;
         const hitRate = parseFloat(hitRateInput.value) || 0;
+        const offHitRate = parseFloat(offHitRateInput.value) || 0;
         const critPoints = Math.round(parseFloat(critPointsInput.value) || 0);
         const ampPoints = Math.round(parseFloat(ampPointsInput.value) || 0);
 
         const clampedPetPursuit = Math.max(0, Math.min(100, petPursuit));
         const clampedHitRate = Math.max(0, Math.min(100, hitRate));
+        const clampedOffHitRate = Math.max(0, Math.min(100, offHitRate));
         const clampedCritPoints = Math.max(0, Math.min(TOTAL_POINTS, critPoints));
         const clampedAmpPoints = Math.max(0, Math.min(TOTAL_POINTS, ampPoints));
 
@@ -879,12 +972,16 @@ function switchTab(name) {
         return {
             petPursuit: clampedPetPursuit,
             hitRate: clampedHitRate,
+            offHitRate: clampedOffHitRate,
             critPoints: clampedCritPoints,
             ampPoints: clampedAmpPoints,
             critPerPoint: critPerPoint,
             ampPerPoint: ampPerPoint,
             baseCrit: composite.baseCrit,
-            baseAmp: composite.baseAmp,
+            baseFBAmp: composite.baseFBAmp,
+            mainSingleAmp: composite.mainSingleAmp,
+            offSingleAmp: composite.offSingleAmp,
+            bossAmpResist: composite.bossAmpResist,
             critPassiveSum: composite.critPassiveSum,
             critActiveSum: composite.critActiveSum,
             ampPassiveSum: composite.ampPassiveSum,
@@ -892,22 +989,32 @@ function switchTab(name) {
         };
     }
 
-    function calculateExpectation(baseCrit, baseAmp, hitRate, critPoints, ampPoints, critPerPoint, ampPerPoint) {
-        const p = (baseCrit + critPoints * critPerPoint) / 100;
-        const a = (baseAmp + ampPoints * ampPerPoint) / 100;
-        const r = hitRate / 100;
-
+    function calculateExpectation(v, critPoints, ampPoints) {
+        const p = (v.baseCrit + critPoints * v.critPerPoint) / 100;
         const pClamped = Math.max(0, Math.min(1, p));
-        const aClamped = Math.max(0, a);
-        const rClamped = Math.max(0, Math.min(1, r));
+
+        // 宠物盘洗的是前后方伤害增幅，正面与背面均生效
+        const finalFBAmpPct = v.baseFBAmp + ampPoints * v.ampPerPoint;
+        const mainNet = Math.max(0, (finalFBAmpPct + v.mainSingleAmp - v.bossAmpResist) / 100);
+        const offNet = Math.max(0, (finalFBAmpPct + v.offSingleAmp - v.bossAmpResist) / 100);
+
+        let rMain = Math.max(0, Math.min(1, v.hitRate / 100));
+        let rOff = Math.max(0, Math.min(1, v.offHitRate / 100));
+        const rSum = rMain + rOff;
+        if (rSum > 1) {
+            rMain = rMain / rSum;
+            rOff = rOff / rSum;
+        }
 
         const critFactor = 1 + pClamped;
-        const ampFactor = 1 + rClamped * aClamped;
+        const ampFactor = 1 + rMain * mainNet + rOff * offNet;
         const totalMultiplier = critFactor * ampFactor;
 
         return {
             finalCrit: pClamped,
-            finalAmp: aClamped,
+            finalFBAmp: finalFBAmpPct / 100,
+            mainNet: mainNet,
+            offNet: offNet,
             critFactor: critFactor,
             ampFactor: ampFactor,
             totalMultiplier: totalMultiplier,
@@ -915,11 +1022,11 @@ function switchTab(name) {
         };
     }
 
-    function findOptimal(baseCrit, baseAmp, hitRate, critPerPoint, ampPerPoint) {
+    function findOptimal(v) {
         let best = { critPoints: 0, ampPoints: TOTAL_POINTS, totalMultiplier: -Infinity };
         for (let i = 0; i <= TOTAL_POINTS; i++) {
             const ampPoints = TOTAL_POINTS - i;
-            const result = calculateExpectation(baseCrit, baseAmp, hitRate, i, ampPoints, critPerPoint, ampPerPoint);
+            const result = calculateExpectation(v, i, ampPoints);
             if (result.totalMultiplier > best.totalMultiplier) {
                 best = {
                     critPoints: i,
@@ -927,7 +1034,7 @@ function switchTab(name) {
                     totalMultiplier: result.totalMultiplier,
                     totalPercent: result.totalPercent,
                     finalCrit: result.finalCrit,
-                    finalAmp: result.finalAmp,
+                    finalFBAmp: result.finalFBAmp,
                 };
             }
         }
@@ -942,22 +1049,38 @@ function switchTab(name) {
         if (petPursuitRange.value !== String(v.petPursuit)) petPursuitRange.value = v.petPursuit;
         if (hitRateInput.value !== String(v.hitRate)) hitRateInput.value = v.hitRate;
         if (hitRateRange.value !== String(v.hitRate)) hitRateRange.value = v.hitRate;
+        if (offHitRateInput.value !== String(v.offHitRate)) offHitRateInput.value = v.offHitRate;
+        if (offHitRateRange.value !== String(v.offHitRate)) offHitRateRange.value = v.offHitRate;
         if (critPointsInput.value !== String(v.critPoints)) critPointsInput.value = v.critPoints;
         if (critRange.value !== String(v.critPoints)) critRange.value = v.critPoints;
         if (ampPointsInput.value !== String(v.ampPoints)) ampPointsInput.value = v.ampPoints;
         if (ampRange.value !== String(v.ampPoints)) ampRange.value = v.ampPoints;
 
-        // 综合结果显示
+        // 站位覆盖率与侧面占比提示
+        const totalDirRate = v.hitRate + v.offHitRate;
+        if (totalDirRate > 100) {
+            dirCoverageIndicator.textContent = `⚠️ 主+副命中率合计 ${totalDirRate.toFixed(1)}%（超过100%，已按比例折算，请调整）`;
+            dirCoverageIndicator.className = 'sum-indicator warn';
+        } else {
+            const sideRate = 100 - totalDirRate;
+            dirCoverageIndicator.textContent = `✅ 前后有效覆盖率（宠物盘生效）：${totalDirRate.toFixed(1)}% ｜ 侧面占比：${sideRate.toFixed(1)}%`;
+            dirCoverageIndicator.className = 'sum-indicator ok';
+        }
+
+        // 综合结果显示（不含宠物盘）
+        const baseNoPet = calculateExpectation(v, 0, 0);
         compositeCritEl.textContent = v.baseCrit.toFixed(2) + '%';
-        compositeAmpEl.textContent = v.baseAmp.toFixed(2) + '%';
+        compositeFBAmpEl.textContent = v.baseFBAmp.toFixed(2) + '%';
+        compositeMainAmpEl.textContent = v.mainSingleAmp.toFixed(2) + '%';
+        compositeAmpEl.textContent = '+' + ((baseNoPet.ampFactor - 1) * 100).toFixed(2) + '%';
 
         perPointDisplay.innerHTML = `每次宠物选择：强击+<strong>${v.critPerPoint.toFixed(1)}%</strong> | 前后方+<strong>${v.ampPerPoint.toFixed(1)}%</strong>`;
         critPerPointHint.textContent = `（每次 +${v.critPerPoint.toFixed(1)}% 强击概率）`;
-        ampPerPointHint.textContent = `（每次 +${v.ampPerPoint.toFixed(1)}% 增幅）`;
+        ampPerPointHint.textContent = `（每次 +${v.ampPerPoint.toFixed(1)}% 前后方增幅）`;
 
-        formulaNote.innerHTML = `📐 期望倍率 = (1 + 强击概率) × (1 + 打头/背率 × 前后方增幅)<br>
-            强击概率 = 强击综合概率 + 宠物选择次数 × ${v.critPerPoint.toFixed(1)}%<br>
-            前后方增幅 = 前后方综合增幅 + 宠物选择次数 × ${v.ampPerPoint.toFixed(1)}%`;
+        formulaNote.innerHTML = `📐 期望倍率 = (1 + 强击概率) × (1 + 方向增幅)<br>
+            强击概率 = 强击综合概率 + 宠物选择次数 × ${v.critPerPoint.toFixed(1)}%（限制 0%~100%）<br>
+            方向增幅 = 主方向命中率 × (前后方+主方向+技能-耐性) + 副方向命中率 × (前后方+副方向-耐性)`;
 
         const sum = v.critPoints + v.ampPoints;
         if (sum === TOTAL_POINTS) {
@@ -968,16 +1091,17 @@ function switchTab(name) {
             sumIndicator.className = 'sum-indicator warn';
         }
 
-        const current = calculateExpectation(v.baseCrit, v.baseAmp, v.hitRate, v.critPoints, v.ampPoints, v.critPerPoint, v.ampPerPoint);
+        const current = calculateExpectation(v, v.critPoints, v.ampPoints);
 
         finalCritEl.textContent = (current.finalCrit * 100).toFixed(2) + '%';
-        finalAmpEl.textContent = (current.finalAmp * 100).toFixed(2) + '%';
+        finalAmpEl.textContent = (current.finalFBAmp * 100).toFixed(2) + '%';
+        finalDirDetailEl.textContent = `主 ${(current.mainNet * 100).toFixed(2)}% / 副 ${(current.offNet * 100).toFixed(2)}%`;
         critContributionEl.textContent = current.critFactor.toFixed(4) + ' ×';
         ampContributionEl.textContent = current.ampFactor.toFixed(4) + ' ×';
         totalMultiplierEl.textContent = current.totalMultiplier.toFixed(4) + ' ×';
         totalPercentEl.textContent = '+' + current.totalPercent.toFixed(2) + '%';
 
-        const optimal = findOptimal(v.baseCrit, v.baseAmp, v.hitRate, v.critPerPoint, v.ampPerPoint);
+        const optimal = findOptimal(v);
         optCritPointsEl.textContent = optimal.critPoints;
         optAmpPointsEl.textContent = optimal.ampPoints;
         optMultiplierEl.textContent = optimal.totalMultiplier.toFixed(4) + ' ×';
@@ -999,12 +1123,13 @@ function switchTab(name) {
         const allResults = [];
         for (let i = 0; i <= TOTAL_POINTS; i++) {
             const ampPts = TOTAL_POINTS - i;
-            const r = calculateExpectation(v.baseCrit, v.baseAmp, v.hitRate, i, ampPts, v.critPerPoint, v.ampPerPoint);
+            const r = calculateExpectation(v, i, ampPts);
             allResults.push({
                 critPoints: i,
                 ampPoints: ampPts,
                 finalCrit: r.finalCrit,
-                finalAmp: r.finalAmp,
+                finalFBAmp: r.finalFBAmp,
+                dirAmpPct: (r.ampFactor - 1) * 100,
                 totalMultiplier: r.totalMultiplier,
                 totalPercent: r.totalPercent,
                 isBest: (i === optimal.critPoints && ampPts === optimal.ampPoints),
@@ -1060,7 +1185,7 @@ function switchTab(name) {
                 <td>${r.critPoints} 次${r.isBest ? ' 🏆' : ''}</td>
                 <td>${r.ampPoints} 次</td>
                 <td>${(r.finalCrit * 100).toFixed(2)}%</td>
-                <td>${(r.finalAmp * 100).toFixed(2)}%</td>
+                <td>${r.dirAmpPct.toFixed(2)}%</td>
                 <td style="font-weight:${r.isBest || r.isUser ? '700' : '400'};color:${r.isBest ? '#ffd700' : (r.isUser ? '#4a9eff' : '#b0b0d0')}">${r.totalMultiplier.toFixed(4)} ×</td>
                 <td style="font-weight:${r.isBest || r.isUser ? '700' : '400'};color:${r.isBest ? '#ffd700' : (r.isUser ? '#4a9eff' : '#b0b0d0')}">+${r.totalPercent.toFixed(2)}%</td>
             `;
@@ -1092,7 +1217,7 @@ function switchTab(name) {
 
     autoOptBtn.addEventListener('click', () => {
         const v = getValues();
-        const optimal = findOptimal(v.baseCrit, v.baseAmp, v.hitRate, v.critPerPoint, v.ampPerPoint);
+        const optimal = findOptimal(v);
         critPointsInput.value = optimal.critPoints;
         critRange.value = optimal.critPoints;
         ampPointsInput.value = optimal.ampPoints;
@@ -1112,10 +1237,11 @@ function switchTab(name) {
     const allInputs = [
         petPursuitInput, petPursuitRange,
         hitRateInput, hitRateRange,
+        offHitRateInput, offHitRateRange,
         critPointsInput, critRange,
         ampPointsInput, ampRange,
         panelCritInput, bossCritResistInput,
-        panelAmpInput, bossAmpResistInput,
+        panelFBAmpInput, panelAmpInput, panelOffAmpInput, bossAmpResistInput,
         petCritInput, petAmpInput,
         critPassiveLevelInput, ampPassiveLevelInput,
         supportCritBuffInput,
@@ -1126,8 +1252,26 @@ function switchTab(name) {
             if (input === petPursuitInput) petPursuitRange.value = petPursuitInput.value;
             else if (input === petPursuitRange) petPursuitInput.value = petPursuitRange.value;
             else if (input === hitRateInput) hitRateRange.value = hitRateInput.value;
-            else if (input === hitRateRange) hitRateInput.value = hitRateRange.value;
-            else if (input === critPointsInput) critRange.value = critPointsInput.value;
+            else if (input === hitRateRange) {
+                hitRateInput.value = hitRateRange.value;
+                const hr = parseFloat(hitRateRange.value) || 0;
+                const ohr = parseFloat(offHitRateInput.value) || 0;
+                if (hr + ohr > 100) {
+                    const adj = Math.max(0, Math.round((100 - hr) * 10) / 10);
+                    offHitRateInput.value = adj;
+                    offHitRateRange.value = adj;
+                }
+            } else if (input === offHitRateInput) offHitRateRange.value = offHitRateInput.value;
+            else if (input === offHitRateRange) {
+                offHitRateInput.value = offHitRateRange.value;
+                const ohr = parseFloat(offHitRateRange.value) || 0;
+                const hr = parseFloat(hitRateInput.value) || 0;
+                if (hr + ohr > 100) {
+                    const adj = Math.max(0, Math.round((100 - ohr) * 10) / 10);
+                    hitRateInput.value = adj;
+                    hitRateRange.value = adj;
+                }
+            } else if (input === critPointsInput) critRange.value = critPointsInput.value;
             else if (input === critRange) critPointsInput.value = critRange.value;
             else if (input === ampPointsInput) ampRange.value = ampPointsInput.value;
             else if (input === ampRange) ampPointsInput.value = ampRange.value;
@@ -1194,8 +1338,8 @@ const STORAGE_KEY = 'aion2_presets';
 
 const INPUT_IDS = [
   'f13','f14','f15','f16','f17',
-  'l13','l13b','l13c','l13d','l13e','l14','l15','l16','l17','l18','l21','l22','l23',
-  'l27','l28','l29','l30','l33','l37','l40','l49','l58','l67','l77','l87','l96'
+  'l13','l13a','l13b','l13c','l13d','l13e','l14','l14b','l15','l16','l17','l18','l21','l22','l23',
+  'l27','l27b','l28','l29','l30','l33','l37','l40','l49','l58','l67','l77','l87','l96'
 ];
 
 function getPresets() {
@@ -1303,21 +1447,82 @@ document.addEventListener('DOMContentLoaded', function() {
   if (typeof _orig === 'function') {
     window.calcAll = function() {
       _orig();
+      // 统一方向乘区（含侧面盲区）：M = 1 + (r前 + r后)*F + r后*B + r前*A
+      var l13a = parseFloat(document.getElementById('l13a').value) / 100;
       var l13b = parseFloat(document.getElementById('l13b').value) / 100;
-      var l28 = parseFloat(document.getElementById('l28').value) / 100;
+      var l13c = parseFloat(document.getElementById('l13c').value) / 100;
       var l13d = parseFloat(document.getElementById('l13d').value) / 100;
-      if (!isNaN(l13b) && !isNaN(l28) && !isNaN(l13d)) {
-        var m28 = (l28 / (1 + l13b)) * l13d;
+      var l13e = parseFloat(document.getElementById('l13e').value) / 100;
+      var l27b = parseFloat(document.getElementById('l27b').value) / 100;
+      var l28 = parseFloat(document.getElementById('l28').value) / 100;
+      var l29 = parseFloat(document.getElementById('l29').value) / 100;
+
+      var baseFB = isNaN(l13a) ? 0 : Math.max(0, l13a);
+      var baseBack = isNaN(l13b) ? 0 : Math.max(0, l13b);
+      var baseFront = isNaN(l13c) ? 0 : Math.max(0, l13c);
+      var rawBackRate = isNaN(l13d) ? 0 : Math.max(0, Math.min(1, l13d));
+      var rawFrontRate = isNaN(l13e) ? 0 : Math.max(0, Math.min(1, l13e));
+      var rawSum = rawBackRate + rawFrontRate;
+
+      var rBack = rawBackRate;
+      var rFront = rawFrontRate;
+      var sideEl = document.getElementById('l13f');
+      var sideNoteEl = document.getElementById('sideRateNote');
+
+      if (rawSum > 1) {
+        rBack = rawBackRate / rawSum;
+        rFront = rawFrontRate / rawSum;
+        if (sideEl) {
+          sideEl.value = '0.0';
+          sideEl.style.borderColor = '#ff6b6b';
+          sideEl.style.color = '#ff9a5a';
+        }
+        if (sideNoteEl) {
+          sideNoteEl.style.color = '#ff9a5a';
+          sideNoteEl.textContent = '⚠️ 打背率 + 打头率 = ' + (rawSum * 100).toFixed(1) + '%（超过100%，已按比例折算，请调整）';
+        }
+      } else {
+        var rSide = 1 - rawSum;
+        if (sideEl) {
+          sideEl.value = (rSide * 100).toFixed(1);
+          sideEl.style.borderColor = '#4a7a4a';
+          sideEl.style.color = '#7dff7d';
+        }
+        if (sideNoteEl) {
+          sideNoteEl.style.color = '#707090';
+          sideNoteEl.textContent = '自动计算：100% - 打背率 - 打头率｜有效前后覆盖率：' + (rawSum * 100).toFixed(1) + '%（侧面不吃增幅）';
+        }
+      }
+
+      var rEff = rBack + rFront;
+      var dirMult = 1 + rEff * baseFB + rBack * baseBack + rFront * baseFront;
+
+      if (!isNaN(l27b)) {
+        var m27b = (l27b * rEff) / dirMult;
+        document.getElementById('m27b').textContent = (m27b * 100).toFixed(4) + '%';
+      }
+      if (!isNaN(l28)) {
+        var m28 = (l28 * rBack) / dirMult;
         document.getElementById('m28').textContent = (m28 * 100).toFixed(4) + '%';
       }
-      var l13c = parseFloat(document.getElementById('l13c').value) / 100;
-      var l29 = parseFloat(document.getElementById('l29').value) / 100;
-      var l13e = parseFloat(document.getElementById('l13e').value) / 100;
-      if (!isNaN(l13c) && !isNaN(l29) && !isNaN(l13e)) {
-        var m29 = (l29 / (1 + l13c)) * l13e;
+      if (!isNaN(l29)) {
+        var m29 = (l29 * rFront) / dirMult;
         document.getElementById('m29').textContent = (m29 * 100).toFixed(4) + '%';
       }
+
+      // 修正：强击支持自定义Boss抵抗，并对有效强击概率做 [0%, 100%] 截断
+      var l14 = parseFloat(document.getElementById('l14').value) / 100;
+      var l14bEl = document.getElementById('l14b');
+      var l14b = l14bEl ? parseFloat(l14bEl.value) / 100 : 0.3;
+      var l30 = parseFloat(document.getElementById('l30').value) / 100;
+      if (!isNaN(l14) && !isNaN(l14b) && !isNaN(l30)) {
+        var p0 = Math.max(0, Math.min(1, l14 - l14b));
+        var p1 = Math.max(0, Math.min(1, l14 + l30 - l14b));
+        var m30 = (p1 - p0) / (1 + p0);
+        document.getElementById('m30').textContent = (m30 * 100).toFixed(4) + '%';
+      }
     };
+    window.calcAll();
   }
 })();
 
